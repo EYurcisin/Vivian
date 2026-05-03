@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="AP Gov">
+  <meta name="theme-color" content="#F2EADD">
+  <meta name="description" content="Vivian's AP Gov Practice Test 2 review deck — 12 missed questions">
+  <title>AP Gov — Test 2 Review</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400;9..144,500;9..144,600;9..144,700&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #F2EADD;
+      --card: #FBF6EC;
+      --ink: #1A1B2E;
+      --ink-soft: #2C2E45;
+      --accent: #8B2538;
+      --success: #2D5F3E;
+      --success-bg: #E5EDE5;
+      --error: #A8341E;
+      --error-bg: #F4E4DC;
+      --muted: #766C5E;
+      --border: #D8C9B0;
+      --gold: #9F7E3F;
+      --shadow: rgba(26, 27, 46, 0.08);
+      --serif: 'Newsreader', 'Iowan Old Style', 'Palatino', Georgia, serif;
+      --display: 'Fraunces', 'Iowan Old Style', 'Palatino', Georgia, serif;
+      --mono: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      background: var(--bg);
+      background-image:
+        radial-gradient(circle at 20% 10%, rgba(159, 126, 63, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(139, 37, 56, 0.04) 0%, transparent 40%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: var(--serif);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior: none;
+    }
+
+    button {
+      font: inherit;
+      background: none;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    button:disabled { cursor: default; }
+
+    .app {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 24px 16px;
+      padding-top: max(24px, env(safe-area-inset-top));
+      padding-bottom: max(48px, env(safe-area-inset-bottom));
+    }
+    @media (min-width: 640px) {
+      .app { padding: 40px 24px; }
+    }
+
+    /* HEADER */
+    .header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    @media (min-width: 640px) { .header { margin-bottom: 48px; } }
+
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-mark {
+      width: 36px; height: 36px;
+      background: var(--ink); color: var(--card);
+      font-family: var(--display); font-weight: 700; font-size: 18px;
+      line-height: 1;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .brand-text { min-width: 0; }
+    .brand-eyebrow {
+      font-family: var(--mono);
+      font-size: 10px; letter-spacing: 0.18em;
+      color: var(--muted); text-transform: uppercase; font-weight: 600;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .brand-title {
+      font-family: var(--display);
+      font-variation-settings: 'opsz' 144;
+      font-weight: 600; font-size: 19px;
+      line-height: 1.1; letter-spacing: -0.01em;
+      color: var(--ink);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .pill {
+      font-family: var(--mono);
+      font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 4px;
+      display: inline-flex; align-items: center; gap: 6px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      background: transparent;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+    .pill.active { background: var(--accent); color: var(--card); }
+    .pill svg { width: 11px; height: 11px; }
+
+    /* PROGRESS */
+    .progress-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .progress {
+      display: flex; gap: 5px; align-items: center;
+      flex-wrap: wrap; flex: 1;
+    }
+    .progress-dot {
+      width: 8px; height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      opacity: 0.7;
+      flex-shrink: 0;
+    }
+    .progress-dot.current { width: 28px; opacity: 1; }
+    .progress-dot.mastered { background: var(--success); }
+    .progress-dot.review { background: var(--accent); }
+    .counter {
+      font-family: var(--mono);
+      font-size: 11px; letter-spacing: 0.1em;
+      color: var(--muted); font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    /* CARD */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      box-shadow: 0 1px 0 var(--shadow), 0 8px 24px -12px var(--shadow);
+      margin-bottom: 20px;
+    }
+    @media (min-width: 640px) { .card { padding: 36px; margin-bottom: 24px; } }
+
+    .card-meta {
+      display: flex; align-items: baseline; justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px; padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-meta-left { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+    .card-num {
+      font-family: var(--display);
+      font-variation-settings: 'opsz' 144, 'SOFT' 100;
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 500; font-size: 30px;
+      line-height: 1; letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+    .card-topic {
+      font-family: var(--mono);
+      font-size: 10px; letter-spacing: 0.16em;
+      color: var(--muted); text-transform: uppercase; font-weight: 600;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .card-status {
+      font-family: var(--mono);
+      font-size: 9px; letter-spacing: 0.18em;
+      text-transform: uppercase; font-weight: 600;
+      flex-shrink: 0;
+    }
+    .card-status.mastered { color: var(--success); }
+    .card-status.review { color: var(--accent); }
+
+    .question {
+      font-family: var(--display);
+      font-variation-settings: 'opsz' 144;
+      color: var(--ink);
+      font-size: 21px; line-height: 1.35; font-weight: 500;
+      letter-spacing: -0.005em;
+      margin-bottom: 22px;
+    }
+    @media (min-width: 640px) { .question { font-size: 22px; } }
+
+    .choices { display: flex; flex-direction: column; gap: 10px; }
+
+    .choice {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      text-align: left;
+      width: 100%;
+      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    @media (hover: hover) {
+      .choice:hover:not(:disabled) { border-color: var(--accent); }
+    }
+    .choice:active:not(:disabled) { border-color: var(--accent); }
+    .choice.correct, .choice.reveal-correct {
+      border-color: var(--success); background: var(--success-bg);
+    }
+    .choice.wrong {
+      border-color: var(--error); background: var(--error-bg);
+    }
+    .choice.faded { opacity: 0.45; }
+
+    .choice-letter {
+      background: var(--bg); color: var(--ink);
+      font-family: var(--mono);
+      font-weight: 600;
+      width: 32px; height: 32px;
+      font-size: 14px;
+      border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      letter-spacing: 0.02em;
+      transition: all 0.35s;
+      flex-shrink: 0;
+    }
+    .choice.correct .choice-letter, .choice.reveal-correct .choice-letter {
+      background: var(--success); color: var(--card);
+    }
+    .choice.wrong .choice-letter {
+      background: var(--error); color: var(--card);
+    }
+
+    .choice-text {
+      font-family: var(--serif);
+      font-size: 16px; line-height: 1.5; font-weight: 400;
+      padding-top: 4px;
+      flex: 1;
+    }
+
+    .choice-icon { margin-left: auto; flex-shrink: 0; padding-top: 6px; }
+    .choice-icon svg { width: 18px; height: 18px; }
+
+    /* EXPLANATION */
+    .explanation {
+      margin-top: 28px; padding-top: 24px;
+      border-top: 1px solid var(--border);
+      animation: fadeIn 0.5s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .exp-label {
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 12px;
+      font-family: var(--mono);
+      font-size: 10px; letter-spacing: 0.18em;
+      text-transform: uppercase; font-weight: 600;
+    }
+    .exp-label.gold { color: var(--gold); }
+    .exp-label.accent { color: var(--accent); }
+    .exp-label svg { width: 14px; height: 14px; }
+
+    .exp-body {
+      font-family: var(--serif);
+      color: var(--ink);
+      font-size: 17px; line-height: 1.55;
+      margin-bottom: 26px;
+    }
+
+    .exp-concept {
+      font-family: var(--serif);
+      color: var(--ink-soft);
+      font-size: 16px; line-height: 1.6;
+      font-style: italic;
+    }
+
+    /* ACTIONS */
+    .actions {
+      display: flex; align-items: stretch; gap: 8px;
+    }
+    .nav-btn {
+      width: 44px;
+      border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+    .nav-btn:hover:not(:disabled) { background: rgba(26, 27, 46, 0.05); }
+    .nav-btn:active:not(:disabled) { background: rgba(26, 27, 46, 0.1); }
+    .nav-btn:disabled { opacity: 0.35; }
+    .nav-btn svg { width: 20px; height: 20px; }
+
+    .action-btn {
+      flex: 1;
+      padding: 14px 8px;
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 11px; letter-spacing: 0.08em;
+      text-transform: uppercase; font-weight: 600;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      transition: all 0.2s;
+      min-height: 48px;
+    }
+    .action-btn svg { width: 13px; height: 13px; }
+    .action-btn.primary { background: var(--success); color: var(--card); }
+    .action-btn.primary:hover { opacity: 0.9; }
+    .action-btn.secondary {
+      background: transparent; color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+    .action-btn.secondary:hover { background: rgba(139, 37, 56, 0.05); }
+
+    .hint {
+      flex: 1; text-align: center; padding: 14px 8px;
+      font-family: var(--serif);
+      font-style: italic; color: var(--muted);
+      font-size: 14px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* FOOTER */
+    .footer {
+      margin-top: 32px; padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 14px;
+    }
+    .footer-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .footer-btn {
+      font-family: var(--mono);
+      font-size: 11px; letter-spacing: 0.08em;
+      text-transform: uppercase; font-weight: 600;
+      color: var(--muted);
+      display: flex; align-items: center; gap: 6px;
+      transition: color 0.2s;
+    }
+    .footer-btn:hover { color: var(--ink); }
+    .footer-btn svg { width: 12px; height: 12px; }
+
+    .footer-stats {
+      font-family: var(--mono);
+      font-size: 11px; letter-spacing: 0.05em;
+      color: var(--muted);
+      display: flex; align-items: center; gap: 10px;
+      flex-wrap: wrap;
+    }
+    .footer-stats .sep { color: var(--border); }
+    .footer-stats .reset {
+      color: var(--muted);
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .footer-stats .reset:hover { text-decoration: underline; }
+
+    .kbd-hint {
+      font-family: var(--mono);
+      font-size: 10px; letter-spacing: 0.1em;
+      color: var(--muted); opacity: 0.55;
+      text-align: center; margin-top: 22px;
+    }
+    @media (max-width: 639px) { .kbd-hint { display: none; } }
+
+    /* STATS SCREEN */
+    .stats-screen {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      max-width: 540px; margin: 0 auto; padding: 24px 16px;
+    }
+    .trophy {
+      width: 72px; height: 72px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 28px;
+    }
+    .trophy svg { width: 32px; height: 32px; color: var(--card); }
+    .stats-title {
+      font-family: var(--display);
+      font-variation-settings: 'opsz' 144, 'SOFT' 50;
+      color: var(--ink);
+      font-weight: 600; font-size: 38px; line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    @media (min-width: 480px) { .stats-title { font-size: 44px; } }
+    .stats-sub {
+      font-family: var(--serif);
+      font-style: italic; color: var(--muted);
+      font-size: 17px; margin-bottom: 36px;
+    }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+      width: 100%; margin-bottom: 36px;
+    }
+    @media (min-width: 480px) { .stats-grid { gap: 20px; } }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 18px 8px;
+    }
+    .stat-value {
+      font-family: var(--display);
+      font-variation-settings: 'opsz' 144;
+      font-weight: 600; font-size: 32px;
+      line-height: 1; margin-bottom: 8px;
+    }
+    @media (min-width: 480px) { .stat-value { font-size: 38px; } }
+    .stat-label {
+      font-family: var(--mono);
+      color: var(--muted);
+      font-size: 10px; letter-spacing: 0.1em;
+      text-transform: uppercase; font-weight: 500;
+    }
+    .stats-msg {
+      font-family: var(--serif);
+      color: var(--ink-soft);
+      font-size: 16px; line-height: 1.55;
+      margin-bottom: 32px; max-width: 440px;
+    }
+    @media (min-width: 480px) { .stats-msg { font-size: 17px; } }
+    .stats-actions {
+      display: flex; flex-direction: column; gap: 10px;
+      width: 100%; max-width: 360px;
+    }
+    @media (min-width: 480px) { .stats-actions { flex-direction: row; } }
+    .stats-btn {
+      flex: 1; padding: 14px;
+      font-family: var(--mono);
+      font-size: 12px; letter-spacing: 0.1em;
+      text-transform: uppercase; font-weight: 600;
+      border-radius: 4px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: all 0.2s;
+    }
+    .stats-btn svg { width: 14px; height: 14px; }
+    .stats-btn.primary { background: var(--ink); color: var(--card); }
+    .stats-btn.primary:hover { opacity: 0.9; }
+    .stats-btn.secondary { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+    .stats-btn.secondary:hover { background: rgba(26, 27, 46, 0.05); }
+
+    /* Prevent text selection during interactions for cleaner mobile feel */
+    .choice, .nav-btn, .action-btn, .stats-btn, .pill, .footer-btn {
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    .question, .choice-text, .exp-body, .exp-concept, .stats-msg {
+      -webkit-user-select: text;
+      user-select: text;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="app"></div>
+
+  <script>
+  (function() {
+    'use strict';
+
+    // ─── CARD DATA ───────────────────────────────────────────────────────
+    const CARDS = [
+      {
+        num: 1, topic: 'Reading Charts',
+        question: 'In the bar graph of State of the Union viewership (1993–2018), which statement best reflects a TREND?',
+        choices: [
+          { letter: 'A', text: 'Republican presidents receive fewer viewers during their State of the Union addresses.' },
+          { letter: 'B', text: 'Since 1993, the State of the Union has fallen in importance in American political life.' },
+          { letter: 'C', text: 'For presidents serving multiple terms, viewership typically peaks within the first term.' },
+          { letter: 'D', text: 'Americans watch the State of the Union in higher numbers during an economic recession.' }
+        ],
+        correct: 'C',
+        why: 'For every two-term president shown — Clinton (1993), Bush (2003), Obama (2009) — viewership peaked in their FIRST term. Same pattern across three presidents = a real trend.',
+        concept: 'On chart questions, ALWAYS ask: "Does the graph actually show this?" Eliminate answers that import outside causes (recessions, policies) the chart can\u2019t demonstrate. Be suspicious of absolute words like "always," "never," "all."'
+      },
+      {
+        num: 8, topic: 'Voting Rights',
+        question: 'Based on the voter ID turnout graph, why would opponents argue these laws violate the VOTING RIGHTS ACT of 1965?',
+        choices: [
+          { letter: 'A', text: 'Voter ID laws affect the voting patterns of all races.' },
+          { letter: 'B', text: 'Voter ID laws do not protect elections against fraudulent votes.' },
+          { letter: 'C', text: 'Voter ID laws result in a disproportionate decrease in minority turnout during elections.' },
+          { letter: 'D', text: 'Voter ID laws are just another form of literacy tests or poll taxes.' }
+        ],
+        correct: 'C',
+        why: 'Two-step thinking: (1) Graph shows minority turnout drops MORE than white turnout under strict ID. (2) The VRA of 1965 was designed to PROTECT MINORITY VOTERS. So a law disproportionately decreasing minority turnout could violate the VRA.',
+        concept: 'The Voting Rights Act of 1965 = MINORITY VOTER PROTECTION. It banned literacy tests and required preclearance for changes to voting laws. (D) sounds smart but goes BEYOND what the graph shows — always limit your inference to the data.'
+      },
+      {
+        num: 10, topic: 'Political Socialization',
+        question: 'Based on the regional gun-control opinion table, which conclusion reflects the impact of culture on attitudes?',
+        choices: [
+          { letter: 'A', text: 'There are more guns in the West than in other parts of the country.' },
+          { letter: 'B', text: 'All women grow up with identical beliefs about gun control.' },
+          { letter: 'C', text: 'The region where one lives affects one\u2019s political socialization.' },
+          { letter: 'D', text: 'Gun ownership is a topic that Congress should address with legislation.' }
+        ],
+        correct: 'C',
+        why: 'Men and women WITHIN the same region had similar opinions; opinions varied widely ACROSS regions. Region predicts opinion better than gender — that\u2019s political socialization through regional culture.',
+        concept: 'POLITICAL SOCIALIZATION is the lifelong process by which people develop political views. Major agents: family, school, peers, media, religion, region/demographics. When a question asks what BEST EXPLAINS regional or generational differences in opinion, the answer is almost always socialization.'
+      },
+      {
+        num: 17, topic: 'Foundational Documents',
+        question: 'Based on Montesquieu\u2019s "Spirit of the Laws" (1748), which statement would the author most likely agree with?',
+        choices: [
+          { letter: 'A', text: 'Conflict between the branches of government is expected in a healthy democracy.' },
+          { letter: 'B', text: 'Conflict between the branches of government slows down the government\u2019s functions.' },
+          { letter: 'C', text: 'The different branches of government should not know what the other branches are doing.' },
+          { letter: 'D', text: 'The different branches of government should always cooperate with one another.' }
+        ],
+        correct: 'A',
+        why: 'Montesquieu argues that combining powers in one body produces tyranny. The whole POINT of separating powers is to make branches CHECK and CONFLICT with each other. Conflict is the design, not a flaw.',
+        concept: 'Montesquieu inspired Madison\u2019s Federalist No. 51 (separation of powers + checks and balances). Trap: don\u2019t pick an answer the author didn\u2019t actually argue, even if it sounds true in real life. (B) feels reasonable but Montesquieu never discusses government speed.'
+      },
+      {
+        num: 18, topic: 'Reading Tables',
+        question: 'In the Party Affiliation by Educational Attainment table, which statement does the table actually SUPPORT?',
+        choices: [
+          { letter: 'A', text: 'Women with a master\u2019s degree are more likely to be Republicans than ALL other groups.' },
+          { letter: 'B', text: 'Men with a doctoral degree are more likely to be Democrats than men with only a college degree.' },
+          { letter: 'C', text: 'Women with grade-school education and men with high-school education are equally likely to be Republicans.' },
+          { letter: 'D', text: 'Women with doctoral degrees are the most reliable group of Democratic women voters.' }
+        ],
+        correct: 'C',
+        why: 'Direct cell check: women w/ grade school = 13% Republican. Men w/ high school = 13% Republican. Equal. Pure table-reading, no inference needed.',
+        concept: 'TABLE DISCIPLINE: Read row & column labels TWICE. When an answer says "more than ALL other," verify against every competing row. Watch for REVERSED comparisons (the most common trap). If you can disprove an answer with two cells, do that first.'
+      },
+      {
+        num: 19, topic: 'Political Ideology',
+        question: 'Male voters with college degrees (no postgrad) — based on the table, 64% are Democrats — would most likely support which policy?',
+        choices: [
+          { letter: 'A', text: 'The United States should expand its military budget.' },
+          { letter: 'B', text: 'Congress should increase spending on social welfare programs.' },
+          { letter: 'C', text: 'The Supreme Court should overturn Brown v. Board of Education.' },
+          { letter: 'D', text: 'The Justice Department should more harshly prosecute drug users.' }
+        ],
+        correct: 'B',
+        why: 'Two-step: (1) Table → 64% are Democrats. (2) Democrats favor expanding social welfare. Done.',
+        concept: 'REPUBLICAN/DEMOCRAT CHEAT SHEET: Republicans favor smaller govt, lower taxes, less regulation, more military, restrict abortion, less gun control. Democrats favor larger govt, higher taxes on wealthy, more regulation, expanded welfare, protect abortion, more gun control. (C) is "too extreme" — eliminate immediately.'
+      },
+      {
+        num: 32, topic: 'Campaign Finance',
+        question: 'Which statement about Political Action Committees (PACs) is most accurate?',
+        choices: [
+          { letter: 'A', text: 'They cannot legally funnel donations directly to political candidates.' },
+          { letter: 'B', text: 'Their activities are not regulated by the Federal Election Commission (FEC).' },
+          { letter: 'C', text: 'Their activities are limited to national presidential elections.' },
+          { letter: 'D', text: 'They raise money to influence federal, state, and local elections.' }
+        ],
+        correct: 'D',
+        why: 'PACs raise money to influence elections at EVERY level — federal, state, AND local — supporting candidates, parties, and ballot measures.',
+        concept: 'KEY TRAP: regular PACs CAN donate directly to candidates (~$5,000/candidate/election). SUPER PACs CANNOT donate directly — they only do unlimited INDEPENDENT expenditures. Super PACs were created by Citizens United v. FEC (2010). (A) is true of Super PACs, not regular PACs.'
+      },
+      {
+        num: 35, topic: 'Federalism',
+        question: 'Which statement BEST characterizes COOPERATIVE federalism?',
+        choices: [
+          { letter: 'A', text: 'The executive and legislative branches working on legislation together' },
+          { letter: 'B', text: 'The federal government granting power over a policy area to the states' },
+          { letter: 'C', text: 'Governments working with businesses to address an issue' },
+          { letter: 'D', text: 'State and federal governments working on the same issue' }
+        ],
+        correct: 'D',
+        why: 'Cooperative ("marble cake") federalism = federal + state governments BLEND efforts on the SAME policy. Examples: Medicaid, Title I education, federal highway grants.',
+        concept: 'THREE TYPES OF FEDERALISM. Dual = "layer cake" (separate spheres). Cooperative = "marble cake" (work together). New Federalism / Devolution = federal returns power to states (Reagan onward). Federalism is always about LEVELS (federal vs. state) — never branches.'
+      },
+      {
+        num: 36, topic: 'The Bureaucracy',
+        question: 'The President wishes to delay enforcement of a controversial Supreme Court ruling. Which agency could he most effectively use?',
+        choices: [
+          { letter: 'A', text: 'The Senate Judiciary Committee' },
+          { letter: 'B', text: 'The Department of Justice' },
+          { letter: 'C', text: 'The Department of State' },
+          { letter: 'D', text: 'The Judge Advocate General\u2019s Corps' }
+        ],
+        correct: 'B',
+        why: 'The Attorney General leads the DOJ, the federal government\u2019s chief law-enforcement agency. The DOJ has PROSECUTORIAL DISCRETION — it decides how, when, and whether to enforce federal law.',
+        concept: 'BUREAUCRATIC DISCRETION = an agency\u2019s leeway in HOW to implement laws. A president can shape policy without new legislation by directing how vigorously agencies enforce existing rules. (A) is part of CONGRESS, not executive bureaucracy. (C) handles foreign affairs. (D) is military.'
+      },
+      {
+        num: 43, topic: 'Foundational Documents',
+        question: 'Which is an ACCURATE comparison of the Articles of Confederation and the Constitution?',
+        choices: [
+          { letter: 'A', text: 'Articles: Bicameral legislature  /  Constitution: Unicameral legislature' },
+          { letter: 'B', text: 'Articles: No executive branch  /  Constitution: Executive branch with term limits' },
+          { letter: 'C', text: 'Articles: Successfully quelled Shays\u2019 Rebellion  /  Constitution: No centralized military power' },
+          { letter: 'D', text: 'Articles: Supreme Court settles state disputes  /  Constitution: Congress settles state disputes' }
+        ],
+        correct: 'B',
+        why: 'The Articles had NO executive branch — no president. This was a major weakness. The Constitution created the presidency (4-year term, eventually capped at two by the 22nd Amendment).',
+        concept: 'WEAKNESSES OF THE ARTICLES: no executive, no national judiciary, unicameral Congress (one vote per state), no power to tax, no power to regulate interstate commerce, no standing army (couldn\u2019t stop Shays\u2019 Rebellion). (A), (C), (D) are all REVERSED — a classic AP trap.'
+      },
+      {
+        num: 50, topic: 'Elections',
+        question: 'Which of the following defines an OPEN primary election?',
+        choices: [
+          { letter: 'A', text: 'Voters select the winner by caucus instead of by individual ballots.' },
+          { letter: 'B', text: 'The election results are not binding.' },
+          { letter: 'C', text: 'Any registered voter may participate, regardless of party affiliation.' },
+          { letter: 'D', text: 'Voters may register to vote on the day of the election.' }
+        ],
+        correct: 'C',
+        why: 'OPEN primary = the door is OPEN to everyone. Any registered voter can participate, regardless of party. CLOSED = only voters registered with that party may vote.',
+        concept: 'ELECTION VOCABULARY: Open vs. Closed (party affiliation requirement). Primary vs. Caucus (ballot vs. in-person meeting). Blanket/Jungle primary (top 2 advance regardless of party — used in CA, WA, LA). General election = picking between nominees. Primary = picking the nominee.'
+      },
+      {
+        num: 52, topic: 'Powers of Congress',
+        question: 'Which of the following is an example of an IMPLIED power of Congress?',
+        choices: [
+          { letter: 'A', text: 'Passing laws regulating interstate trade' },
+          { letter: 'B', text: 'Raising the debt limit every year' },
+          { letter: 'C', text: 'Overseeing executive branch agencies' },
+          { letter: 'D', text: 'Declaring war on Japan in 1941' }
+        ],
+        correct: 'C',
+        why: 'The Constitution doesn\u2019t explicitly say Congress can oversee the bureaucracy — that power is IMPLIED through the Necessary & Proper Clause (Article I, \u00a78, Clause 18). Congress created agencies, so it has implied power to oversee them.',
+        concept: 'EXPRESSED powers = LISTED in the Constitution (tax, coin money, declare war, regulate commerce, raise armies). IMPLIED powers = needed to carry out expressed powers, justified by the NECESSARY & PROPER (Elastic) Clause. Anchor case: McCulloch v. Maryland (1819) — Congress could create a national bank as an implied power.'
+      }
+    ];
+
+    // ─── ICONS (lucide-style SVGs) ────────────────────────────────────────
+    const sva = (b) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${b}</svg>`;
+    const ICONS = {
+      arrowLeft: sva('<path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/>'),
+      arrowRight: sva('<path d="M5 12h14"/><path d="M12 5l7 7-7 7"/>'),
+      check: sva('<path d="M20 6L9 17l-5-5"/>'),
+      x: sva('<path d="M18 6L6 18"/><path d="M6 6l12 12"/>'),
+      shuffle: sva('<polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/>'),
+      rotate: sva('<polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>'),
+      trophy: sva('<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>'),
+      sparkles: sva('<path d="M9.94 14.06A2 2 0 0 0 8.5 12.62l-6.13-1.58a.5.5 0 0 1 0-.96L8.5 8.5A2 2 0 0 0 9.94 7.06l1.58-6.13a.5.5 0 0 1 .96 0L14.06 7.06A2 2 0 0 0 15.5 8.5l6.13 1.58a.5.5 0 0 1 0 .96L15.5 12.62a2 2 0 0 0-1.44 1.44l-1.58 6.13a.5.5 0 0 1-.96 0z"/>'),
+      filter: sva('<polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>'),
+      book: sva('<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>')
+    };
+
+    // ─── STATE ────────────────────────────────────────────────────────────
+    const STORAGE_KEY = 'vivian-apgov-mastery-v1';
+
+    const state = {
+      order: CARDS.map((_, i) => i),
+      index: 0,
+      answers: {},          // {cardNum: chosenLetter}
+      mastery: {},          // {cardNum: 'mastered' | 'review'} — persistent
+      stats: { attempts: 0, correct: 0 },
+      done: false,
+      reviewMode: false
+    };
+
+    // Load mastery from localStorage
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) state.mastery = JSON.parse(saved);
+    } catch (e) { /* ignore */ }
+
+    function saveMastery() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.mastery)); }
+      catch (e) { /* ignore */ }
+    }
+
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function escapeHTML(s) {
+      return s.replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    // ─── ACTIONS ─────────────────────────────────────────────────────────
+    function selectChoice(letter) {
+      const card = CARDS[state.order[state.index]];
+      if (state.answers[card.num] != null) return;
+      state.answers[card.num] = letter;
+      state.stats.attempts++;
+      if (letter === card.correct) state.stats.correct++;
+      render();
+    }
+
+    function next() {
+      if (state.index < state.order.length - 1) {
+        state.index++;
+      } else {
+        state.done = true;
+      }
+      render();
+    }
+
+    function prev() {
+      if (state.index > 0) {
+        state.index--;
+        render();
+      }
+    }
+
+    function markMastered() {
+      const card = CARDS[state.order[state.index]];
+      state.mastery[card.num] = 'mastered';
+      saveMastery();
+      next();
+    }
+
+    function markReview() {
+      const card = CARDS[state.order[state.index]];
+      state.mastery[card.num] = 'review';
+      saveMastery();
+      next();
+    }
+
+    function shuffle() {
+      state.order = shuffleArray(state.reviewMode ? state.order : CARDS.map((_, i) => i));
+      state.index = 0;
+      state.answers = {};
+      state.stats = { attempts: 0, correct: 0 };
+      state.done = false;
+      render();
+    }
+
+    function restart() {
+      state.order = state.reviewMode
+        ? CARDS.map((c, i) => state.mastery[c.num] === 'review' ? i : -1).filter(i => i >= 0)
+        : CARDS.map((_, i) => i);
+      state.index = 0;
+      state.answers = {};
+      state.stats = { attempts: 0, correct: 0 };
+      state.done = false;
+      render();
+    }
+
+    function toggleReviewMode() {
+      if (state.reviewMode) {
+        state.reviewMode = false;
+        state.order = CARDS.map((_, i) => i);
+      } else {
+        const reviewIdx = CARDS.map((c, i) => state.mastery[c.num] === 'review' ? i : -1).filter(i => i >= 0);
+        if (reviewIdx.length === 0) return;
+        state.reviewMode = true;
+        state.order = reviewIdx;
+      }
+      state.index = 0;
+      state.answers = {};
+      state.stats = { attempts: 0, correct: 0 };
+      state.done = false;
+      render();
+    }
+
+    function clearMastery() {
+      if (!confirm('Clear all "mastered" and "review" marks? This cannot be undone.')) return;
+      state.mastery = {};
+      saveMastery();
+      if (state.reviewMode) {
+        state.reviewMode = false;
+        state.order = CARDS.map((_, i) => i);
+        state.index = 0;
+      }
+      render();
+    }
+
+    // ─── RENDER ──────────────────────────────────────────────────────────
+    function renderHeader() {
+      const reviewCount = CARDS.filter(c => state.mastery[c.num] === 'review').length;
+      return `
+        <header class="header">
+          <div class="brand">
+            <div class="brand-mark">V</div>
+            <div class="brand-text">
+              <div class="brand-eyebrow">AP U.S. Government</div>
+              <div class="brand-title">Test 2 — Review Deck</div>
+            </div>
+          </div>
+          ${reviewCount > 0 ? `
+            <button class="pill ${state.reviewMode ? 'active' : ''}" data-action="review-mode" aria-label="Toggle review mode">
+              ${ICONS.filter}
+              <span>${state.reviewMode ? 'All' : 'Review (' + reviewCount + ')'}</span>
+            </button>
+          ` : ''}
+        </header>`;
+    }
+
+    function renderProgress() {
+      const dots = state.order.map((cardIdx, i) => {
+        const card = CARDS[cardIdx];
+        const status = state.mastery[card.num];
+        const cls = ['progress-dot'];
+        if (i === state.index) cls.push('current');
+        if (status === 'mastered') cls.push('mastered');
+        else if (status === 'review') cls.push('review');
+        return `<div class="${cls.join(' ')}"></div>`;
+      }).join('');
+      return `
+        <div class="progress-row">
+          <div class="progress">${dots}</div>
+          <div class="counter">${String(state.index + 1).padStart(2, '0')} / ${String(state.order.length).padStart(2, '0')}</div>
+        </div>`;
+    }
+
+    function renderCard() {
+      const card = CARDS[state.order[state.index]];
+      const chosen = state.answers[card.num];
+      const revealed = chosen != null;
+
+      const choices = card.choices.map(c => {
+        const cls = ['choice'];
+        let icon = '';
+        if (revealed) {
+          if (c.letter === card.correct) {
+            cls.push(chosen === card.correct ? 'correct' : 'reveal-correct');
+            icon = `<span class="choice-icon" style="color:var(--success)">${ICONS.check}</span>`;
+          } else if (c.letter === chosen) {
+            cls.push('wrong');
+            icon = `<span class="choice-icon" style="color:var(--error)">${ICONS.x}</span>`;
+          } else {
+            cls.push('faded');
+          }
+        }
+        return `
+          <button class="${cls.join(' ')}" data-action="select" data-letter="${c.letter}" ${revealed ? 'disabled' : ''}>
+            <span class="choice-letter">${c.letter}</span>
+            <span class="choice-text">${escapeHTML(c.text)}</span>
+            ${icon}
+          </button>`;
+      }).join('');
+
+      const status = state.mastery[card.num];
+      const statusBadge = status
+        ? `<span class="card-status ${status}">\u25c6 ${status}</span>`
+        : '';
+
+      const explanation = revealed ? `
+        <div class="explanation">
+          <div class="exp-label gold">${ICONS.sparkles}<span>Why (${card.correct}) is correct</span></div>
+          <p class="exp-body">${escapeHTML(card.why)}</p>
+          <div class="exp-label accent">${ICONS.book}<span>Concept to lock in</span></div>
+          <p class="exp-concept">${escapeHTML(card.concept)}</p>
+        </div>` : '';
+
+      return `
+        <article class="card">
+          <div class="card-meta">
+            <div class="card-meta-left">
+              <span class="card-num">Q.${card.num}</span>
+              <span class="card-topic">${escapeHTML(card.topic)}</span>
+            </div>
+            ${statusBadge}
+          </div>
+          <p class="question">${escapeHTML(card.question)}</p>
+          <div class="choices">${choices}</div>
+          ${explanation}
+        </article>`;
+    }
+
+    function renderActions() {
+      const card = CARDS[state.order[state.index]];
+      const revealed = state.answers[card.num] != null;
+      const atFirst = state.index === 0;
+
+      const middle = revealed ? `
+        <button class="action-btn secondary" data-action="review">Review Again</button>
+        <button class="action-btn primary" data-action="mastered">${ICONS.check}<span>Got It</span></button>
+      ` : `
+        <div class="hint">Choose an answer to reveal the explanation</div>
+      `;
+
+      return `
+        <div class="actions">
+          <button class="nav-btn" data-action="prev" ${atFirst ? 'disabled' : ''} aria-label="Previous">${ICONS.arrowLeft}</button>
+          ${middle}
+          <button class="nav-btn" data-action="next" ${!revealed ? 'disabled' : ''} aria-label="Next">${ICONS.arrowRight}</button>
+        </div>`;
+    }
+
+    function renderFooter() {
+      const masteredCount = CARDS.filter(c => state.mastery[c.num] === 'mastered').length;
+      const reviewCount = CARDS.filter(c => state.mastery[c.num] === 'review').length;
+      const totalMarked = masteredCount + reviewCount;
+
+      return `
+        <div class="footer">
+          <div class="footer-actions">
+            <button class="footer-btn" data-action="shuffle">${ICONS.shuffle}<span>Shuffle</span></button>
+            <button class="footer-btn" data-action="restart">${ICONS.rotate}<span>Restart</span></button>
+          </div>
+          <div class="footer-stats">
+            <span>${masteredCount} mastered</span>
+            <span class="sep">\u00b7</span>
+            <span>${reviewCount} review</span>
+            ${totalMarked > 0 ? `<span class="reset" data-action="clear-mastery">[reset]</span>` : ''}
+          </div>
+        </div>
+        <div class="kbd-hint">KEYBOARD: A B C D \u00b7 \u2190 \u2192 \u00b7 TYPE TO ANSWER, ARROWS TO NAVIGATE</div>
+      `;
+    }
+
+    function renderStatsScreen() {
+      const masteredCount = CARDS.filter(c => state.mastery[c.num] === 'mastered').length;
+      const reviewCount = CARDS.filter(c => state.mastery[c.num] === 'review').length;
+      const accuracy = state.stats.attempts > 0 ? Math.round((state.stats.correct / state.stats.attempts) * 100) : 0;
+      const accuracyColor = accuracy >= 75 ? 'var(--success)' : 'var(--accent)';
+
+      const msg = accuracy >= 80
+        ? 'Strong run. The cards you marked for review are where the next jump in your score lives.'
+        : accuracy >= 60
+        ? 'Solid work. Look at the misses — most are vocabulary pairs you can lock in with a few flashcards.'
+        : 'Don\u2019t worry about the score on this round — that\u2019s exactly why this deck exists. Focus on the review cards.';
+
+      return `
+        <div class="stats-screen">
+          <div class="trophy">${ICONS.trophy}</div>
+          <h1 class="stats-title">Deck complete.</h1>
+          <p class="stats-sub">Here\u2019s how this run went.</p>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-value" style="color:${accuracyColor}">${accuracy}%</div>
+              <div class="stat-label">Accuracy</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" style="color:var(--success)">${masteredCount}</div>
+              <div class="stat-label">Mastered</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" style="color:var(--accent)">${reviewCount}</div>
+              <div class="stat-label">To Review</div>
+            </div>
+          </div>
+          <p class="stats-msg">${msg}</p>
+          <div class="stats-actions">
+            <button class="stats-btn primary" data-action="shuffle">${ICONS.shuffle}<span>Shuffle &amp; Restart</span></button>
+            <button class="stats-btn secondary" data-action="restart">${ICONS.rotate}<span>Restart in Order</span></button>
+          </div>
+        </div>`;
+    }
+
+    function render() {
+      const app = document.getElementById('app');
+      if (state.done) {
+        app.innerHTML = renderHeader() + renderStatsScreen();
+      } else if (state.order.length === 0) {
+        // Edge case: review mode with no review cards
+        app.innerHTML = renderHeader() + `<p style="text-align:center;padding:40px 20px;font-style:italic;color:var(--muted)">No cards marked for review.</p>`;
+      } else {
+        app.innerHTML = renderHeader() + renderProgress() + renderCard() + renderActions() + renderFooter();
+      }
+      attachListeners();
+      // Scroll to top on every render so newly revealed explanation is visible
+      // but keep it gentle on iOS
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    function attachListeners() {
+      document.querySelectorAll('[data-action]').forEach(el => {
+        el.addEventListener('click', handleClick);
+      });
+    }
+
+    function handleClick(e) {
+      const el = e.currentTarget;
+      const action = el.dataset.action;
+      switch (action) {
+        case 'select': selectChoice(el.dataset.letter); break;
+        case 'next': next(); break;
+        case 'prev': prev(); break;
+        case 'mastered': markMastered(); break;
+        case 'review': markReview(); break;
+        case 'shuffle': shuffle(); break;
+        case 'restart': restart(); break;
+        case 'review-mode': toggleReviewMode(); break;
+        case 'clear-mastery': clearMastery(); break;
+      }
+    }
+
+    // Keyboard shortcuts (helpful on desktop, harmless on iPhone)
+    document.addEventListener('keydown', (e) => {
+      if (state.done || state.order.length === 0) return;
+      const card = CARDS[state.order[state.index]];
+      const revealed = state.answers[card.num] != null;
+      if (e.key === 'ArrowRight' && revealed) next();
+      else if (e.key === 'ArrowLeft') prev();
+      else if (!revealed && /^[a-dA-D]$/.test(e.key)) selectChoice(e.key.toUpperCase());
+    });
+
+    // Initial render
+    render();
+  })();
+  </script>
+</body>
+</html>

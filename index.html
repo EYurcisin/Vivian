@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="AP Gov Cases">
+  <meta name="theme-color" content="#F2EADD">
+  <meta name="description" content="Vivian's AP Gov \u2014 15 required Supreme Court cases">
+  <title>AP Gov \u2014 SCOTUS Cases</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400;9..144,500;9..144,600;9..144,700&family=Newsreader:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #F2EADD;
+      --card: #FBF6EC;
+      --card-soft: #F5EFE2;
+      --ink: #1A1B2E;
+      --ink-soft: #2C2E45;
+      --accent: #8B2538;
+      --success: #2D5F3E;
+      --success-bg: #E5EDE5;
+      --warn: #8B5A20;
+      --warn-bg: #F5EAD3;
+      --muted: #766C5E;
+      --border: #D8C9B0;
+      --gold: #9F7E3F;
+      --shadow: rgba(26, 27, 46, 0.08);
+      --serif: 'Newsreader', 'Iowan Old Style', 'Palatino', Georgia, serif;
+      --display: 'Fraunces', 'Iowan Old Style', 'Palatino', Georgia, serif;
+      --mono: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      background: var(--bg);
+      background-image:
+        radial-gradient(circle at 20% 10%, rgba(159, 126, 63, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(139, 37, 56, 0.04) 0%, transparent 40%);
+      background-attachment: fixed;
+      min-height: 100vh; min-height: 100dvh;
+      font-family: var(--serif);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior: none;
+    }
+
+    button {
+      font: inherit; background: none; border: none; color: inherit;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-appearance: none; appearance: none;
+    }
+    button:disabled { cursor: default; }
+
+    .app {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 20px 16px;
+      padding-top: max(20px, env(safe-area-inset-top));
+      padding-bottom: max(48px, env(safe-area-inset-bottom));
+    }
+    @media (min-width: 640px) { .app { padding: 36px 24px; } }
+
+    /* HEADER */
+    .header {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-mark {
+      width: 36px; height: 36px;
+      background: var(--ink); color: var(--card);
+      font-family: var(--display); font-weight: 700; font-size: 18px; line-height: 1;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 4px; flex-shrink: 0;
+    }
+    .brand-text { min-width: 0; }
+    .brand-eyebrow {
+      font-family: var(--mono);
+      font-size: 10px; letter-spacing: 0.18em;
+      color: var(--muted); text-transform: uppercase; font-weight: 600;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .brand-title {
+      font-family: var(--display);
+      font-variation-settings: 'opsz' 144;
+      font-weight: 600; font-size: 19px; line-height: 1.1; letter-spacing: -0.01em;
+      color: var(--ink);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .stats-pill {
+      font-family: var(--mono);
+      font-size: 10px; letter-spacing: 0.08em;
+      color: var(--muted); font-weight: 600;
+      white-space: nowrap; flex-shrink: 0;
+    }
+
+    /* MODE TOGGLE */
+    .mode-row {
+      display: flex; gap: 6px;
+      margin-bottom: 12px;
+      padding: 4px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    .mode-btn {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 11px; letter-spacing: 0.1em;
+      text-transform: uppercase; font-weight: 600;
+      color: var(--muted);
+      transition: all 0.2s;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .mode-btn.active {
+      background: var(--ink);
+      color: var(--card);
+    }
+    .mode-btn svg { width: 13px; height: 13px; }
+
+    /* CATEGORY FILTER */
+    .cat-nav {
+      margin-bottom: 16px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 4px 0;
+    }
+    .cat-nav::-webkit-scrollbar { display: none; }
+    .cat-row {
+      display: flex; gap: 6px;
+      width: max-content;
+    }
+    .cat-chip {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--card);
+      font-family: var(--mono);
+      font-size: 10px; letter-spacing: 0.08em;
+      text-transform: uppercase; font-weight: 600;
+      color: var(--muted);
+      transition: all 0.2s;
+      flex-shrink: 0;
+      white-space: nowrap;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .cat-chip.active {
+      background: var(--accent);
+      color: var(--card);
+      border-color: var(--accent);
+    }
+    .cat-count {
+      background: rgba(0,0,0,0.08);
+      padding: 1px 6px;
+      border-radius: 10px;
+      font-size: 9px;
+    }
+    .cat-chip.active .cat-count {
+      background: rgba(255, 250, 240, 0.2);
+    }
+
+    /* PROGRESS */
+    .progress-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 18px;
+    }
+    .progress {
+      display: flex; gap: 5px; align-items: center;
+      flex-wrap: wrap; flex: 1;
+    }
+    .progress-dot {
+      width: 8px; height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      opacity: 0.7;
+      flex-shrink: 0;
+    }
+    .progress-dot.current { width: 28px; opacity: 1; }
+    .progress-dot.mastered { background: var(--success); }
+    .progress-dot.review { background: var(--warn); }
+    .counter {
+      font-family: var(--mono);
+      font-size: 11px; letter-spacing: 0.1em;
+      color: var(--muted); font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    /* CARD */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: 0 1px 0 var(--shadow), 0 8px 24px -12px var(--shadow);
+      margin-bottom: 18px;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+    }
+    @media (min-width: 640px) { .card { padding: 36px; min-height: 260px; } }
+
+    .card-status-row {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 16px; min-height: 14px;
+    }
+    .card-cat {
+      font-family: var(--mono);
+      font-size: 9px; letter-spacing: 0.18em;
+      color: var(--gold);
+      text-transform: uppercase; font-weight: 700;
+    }
+    .card-status {
+      font-family: var(--mono);
+      font-size: 9px; letter-spacing: 0.18em;
+      text-transform: uppercase; font-weight: 600;
+    }
+    .card-status.mastered { color: var(--success); }
+    .card-status.review { color: var(--warn); }
+
+    /* STUDY MODE FRONT */
+    .case-front {
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      flex: 1; padding: 20px 0;
+      text-align: center;
+    }
+    .case-name {
+      font-family: var(--display);
+      font-variation-settings: 'opsz' 144, 'SOFT' 50;
+      font-style: italic;
+      color: var(--ink);
+      font-size: 30px; line-height: 1.15;
+      font-weight: 600; letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    @media (min-width: 640px) { .case-name { font-size: 38px; } }
+    .case-year {
+      font-family: var(--display);
+      font-variation-settings: 'opsz' 144;
+      color: var(--accent);
+      font-size: 22px; font-weight: 500;
+      font-style: normal;
+      margin-bottom: 24px;
+      letter-spacing: 0.02em;
+    }
+
+    /* IDENTIFY MODE FRONT */
+    .clue-front {
+      display: flex; flex-direction: column;
+      flex: 1; padding: 8px 0;
+    }
+    .clue-label {
+      font-family: var(--mono);
+      font-size: 10px; letter-spacing: 0.18em;
+      color: var(--accent);
+      text-transform: uppercase; font-weight: 700;
+      margin-bottom: 12px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .clue-label svg { width: 14px; height: 14px; }
+    .clue-text {
+      font-family: var(--display);
+      font-variation-settings: 'opsz' 144;
+      color: var(--ink);
+      font-size: 19px; line-height: 1.45;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+    @media (min-width: 640px) { .clue-text { font-size: 21px; } }
+
+    /* RECALL HINT */
+    .recall-hint {
+      background: transparent;
+      border: 1px dashed var(--border);
+      border-radius: 6px;
+      padding: 14px;
+      text-align: center;
+      font-family: var(--serif);
+      font-style: italic;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .reveal-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--ink);
+      color: var(--card);
+      border-radius: 6px;
+      font-family: var(--mono);
+      font-size: 12px; letter-spacing: 0.12em;
+      text-transform: uppercase; font-weight: 600;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: all 0.2s;
+    }
+    .reveal-btn:hover { opacity: 0.9; }
+    .reveal-btn:active { transform: scale(0.98); }
+    .reveal-btn svg { width: 14px; height: 14px; }
+
+    /* REVEALED STATE */
+    .revealed { animation: fadeIn 0.5s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* When in identify mode and revealed, show the case name on top */
+    .case-reveal-header {
+      text-align: center;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .case-reveal-name {
+      font-family: var(--display);
+      font-variation-settings: 'opsz' 144, 'SOFT' 50;
+      font-style: italic;
+      color: var(--ink);
+      font-size: 24px; line-height: 1.15;
+      font-weight: 600; letter-spacing: -0.01em;
+    }
+    .case-reveal-year {
+      font-family: var(--display);
+      color: var(--accent);
+      font-size: 18px; font-weight: 500;
+      font-style: normal;
+      letter-spacing: 0.02em;
+    }
+
+    /* BASIS BLOCK */
+    .basis {
+      background: var(--card-soft);
+      border-left: 3px solid var(--gold);
+      padding: 12px 14px;
+      border-radius: 0 4px 4px 0;
+      margin-bottom: 18px;
+    }
+    .basis-label {
+      font-family: var(--mono);
+      font-size: 9px; letter-spacing: 0.18em;
+      color: var(--gold);
+      text-transform: uppercase; font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .basis-text {
+      font-family: var(--serif);
+      font-size: 14px; line-height: 1.5;
+      color: var(--ink-soft);
+      font-style: italic;
+    }
+
+    /* SECTION LABELS */
+    .section-label {
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 10px;
+      font-family: var(--mono);
+      font-size: 10px; letter-spacing: 0.18em;
+      text-transform: uppercase; font-weight: 700;
+    }
+    .section-label.accent { color: var(--accent); }
+    .section-label.warn { color: var(--warn); }
+    .section-label svg { width: 14px; height: 14px; }
+
+    /* KEY POINTS */
+    .points-section { margin-bottom: 18px; }
+    .points {
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .point {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 10px 14px;
+      background: var(--success-bg);
+      border-left: 3px solid var(--success);
+      border-radius: 0 4px 4px 0;
+      font-family: var(--serif);
+      font-size: 14px; line-height: 1.5;
+      color: var(--ink);
+    }
+    .point-num {
+      font-family: var(--mono);
+      font-size: 10px; font-weight: 700;
+      color: var(--success);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* CONFUSION BLOCK */
+    .confusion {
+      padding: 12px 14px;
+      background: var(--warn-bg);
+      border-left: 3px solid var(--warn);
+      border-radius: 0 4px 4px 0;
+      margin-bottom: 4px;
+    }
+    .confusion-label {
+      font-family: var(--mono);
+      font-size: 10px; letter-spacing: 0.18em;
+      color: var(--warn);
+      text-transform: uppercase; font-weight: 700;
+      margin-bottom: 6px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .confusion-label svg { width: 13px; height: 13px; }
+    .confusion-text {
+      font-family: var(--serif);
+      font-size: 14px; line-height: 1.55;
+      color: var(--ink);
+    }
+
+    /* GRADE ROW */
+    .grade-row {
+      display: flex; align-items: stretch; gap: 8px;
+    }
+    .nav-btn {
+      width: 44px;
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+      color: var(--ink);
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+    .nav-btn:hover:not(:disabled) { background: var(--card-soft); }
+    .nav-btn:active:not(:disabled) { background: var(--border); }
+    .nav-btn:disabled { opacity: 0.35; }
+    .nav-btn svg { width: 18px; height: 18px; }
+
+    .grade-btn {
+      flex: 1;
+      padding: 14px 10px;
+      border-radius: 6px;
+      font-family: var(--mono);
+      font-size: 11px; letter-spacing: 0.08em;
+      text-transform: uppercase; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: all 0.2s;
+      min-height: 48px;
+    }
+    .grade-btn svg { width: 13px; height: 13px; }
+    .grade-btn.primary { background: var(--success); color: var(--card); }
+    .grade-btn.primary:hover { opacity: 0.9; }
+    .grade-btn.secondary { background: transparent; color: var(--warn); border: 1px solid var(--warn); }
+    .grade-btn.secondary:hover { background: var(--warn-bg); }
+
+    /* FOOTER */
+    .footer {
+      margin-top: 28px; padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 14px;
+    }
+    .footer-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .footer-btn {
+      font-family: var(--mono);
+      font-size: 11px; letter-spacing: 0.08em;
+      text-transform: uppercase; font-weight: 600;
+      color: var(--muted);
+      display: flex; align-items: center; gap: 6px;
+      transition: color 0.2s;
+    }
+    .footer-btn:hover { color: var(--ink); }
+    .footer-btn svg { width: 12px; height: 12px; }
+
+    .footer-stats {
+      font-family: var(--mono);
+      font-size: 11px; letter-spacing: 0.05em;
+      color: var(--muted);
+      display: flex; align-items: center; gap: 10px;
+      flex-wrap: wrap;
+    }
+    .footer-stats .sep { color: var(--border); }
+    .footer-stats .reset { color: var(--muted); cursor: pointer; }
+    .footer-stats .reset:hover { text-decoration: underline; }
+
+    .kbd-hint {
+      font-family: var(--mono);
+      font-size: 10px; letter-spacing: 0.1em;
+      color: var(--muted); opacity: 0.55;
+      text-align: center; margin-top: 18px;
+    }
+    @media (max-width: 639px) { .kbd-hint { display: none; } }
+
+    /* COMPLETION SCREEN */
+    .complete {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 32px 22px;
+      text-align: center;
+      animation: fadeIn 0.4s ease;
+    }
+    .complete-icon {
+      width: 64px; height: 64px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      margin-bottom: 22px;
+    }
+    .complete-icon svg { width: 32px; height: 32px; color: var(--card); }
+    .complete-title {
+      font-family: var(--display);
+      font-variation-settings: 'opsz' 144;
+      color: var(--ink);
+      font-weight: 600; font-size: 30px;
+      line-height: 1.1; letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+    .complete-sub {
+      font-family: var(--serif);
+      color: var(--muted);
+      font-style: italic;
+      font-size: 16px;
+      margin-bottom: 24px;
+    }
+    .complete-stats {
+      display: flex; justify-content: center; gap: 28px;
+      margin-bottom: 26px;
+      flex-wrap: wrap;
+    }
+    .complete-stat-val {
+      font-family: var(--display);
+      font-variation-settings: 'opsz' 144;
+      font-weight: 600; font-size: 32px;
+      line-height: 1;
+    }
+    .complete-stat-lbl {
+      font-family: var(--mono);
+      font-size: 9px; letter-spacing: 0.16em;
+      color: var(--muted);
+      text-transform: uppercase; font-weight: 600;
+      margin-top: 6px;
+    }
+    .complete-actions {
+      display: flex; flex-direction: column; gap: 10px;
+      max-width: 320px; margin: 0 auto;
+    }
+    @media (min-width: 480px) { .complete-actions { flex-direction: row; } }
+    .complete-btn {
+      flex: 1; padding: 14px;
+      border-radius: 6px;
+      font-family: var(--mono);
+      font-size: 11px; letter-spacing: 0.1em;
+      text-transform: uppercase; font-weight: 600;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      transition: all 0.2s;
+    }
+    .complete-btn svg { width: 13px; height: 13px; }
+    .complete-btn.primary { background: var(--ink); color: var(--card); }
+    .complete-btn.primary:hover { opacity: 0.9; }
+    .complete-btn.secondary { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+
+    /* User selection */
+    .nav-btn, .grade-btn, .reveal-btn, .cat-chip, .complete-btn, .footer-btn, .mode-btn {
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    .case-name, .clue-text, .point, .confusion-text, .basis-text {
+      -webkit-user-select: text;
+      user-select: text;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="app"></div>
+
+  <script>
+  (function() {
+    'use strict';
+
+    // ─── CASE DATA ──────────────────────────────────────────────────────
+    const CASES = [
+      // Foundations & Federalism
+      {
+        id: 'marbury',
+        name: 'Marbury v. Madison',
+        year: 1803,
+        category: 'foundations',
+        clue: 'The Supreme Court ruled it had the authority to declare laws of Congress unconstitutional, establishing the foundation of judicial review.',
+        basis: 'Article III; struck down part of the Judiciary Act of 1789.',
+        points: [
+          'Established JUDICIAL REVIEW \u2014 the Supreme Court\u2019s power to declare laws and executive acts unconstitutional. Foundation of all later constitutional law.',
+          'Chief Justice John Marshall ruled the Court did NOT have jurisdiction to help Marbury \u2014 but used the case to declare a section of the Judiciary Act of 1789 unconstitutional.',
+          'The actual ruling went AGAINST Marbury, but established the Court\u2019s power as a side-effect. Brilliantly avoided direct conflict with Jefferson while expanding the Court\u2019s authority.'
+        ],
+        confusion: 'The case isn\u2019t about Marbury\u2019s commission \u2014 it\u2019s about the Court\u2019s POWER. Every other case that strikes down a law (Brown, Roe, Citizens United) traces back to Marbury\u2019s establishment of judicial review.'
+      },
+      {
+        id: 'mcculloch',
+        name: 'McCulloch v. Maryland',
+        year: 1819,
+        category: 'foundations',
+        clue: 'The Supreme Court held that Congress could create a national bank under the Necessary and Proper Clause, and that states could not tax federal institutions.',
+        basis: 'Necessary and Proper Clause (Article I, \u00a78, Cl. 18); Supremacy Clause (Article VI).',
+        points: [
+          'Established IMPLIED POWERS \u2014 Congress can pass laws "necessary and proper" to carry out its enumerated powers, even without explicit constitutional authorization.',
+          'States CANNOT tax federal institutions. Marshall\u2019s famous line: "The power to tax involves the power to destroy."',
+          'Set the broad reading of federal power that\u2019s still the foundation for federal action today \u2014 IRS, EPA, Social Security, the Federal Reserve all depend on McCulloch\u2019s logic.'
+        ],
+        confusion: 'Don\u2019t confuse the constitutional hook. McCulloch is about the NECESSARY AND PROPER CLAUSE, not the Commerce Clause. Both expand federal power, but they\u2019re different doctrines.'
+      },
+      {
+        id: 'lopez',
+        name: 'United States v. Lopez',
+        year: 1995,
+        category: 'foundations',
+        clue: 'The Supreme Court struck down a federal law banning guns near schools, ruling the activity was non-economic and outside Congress\u2019s Commerce Clause authority.',
+        basis: 'Commerce Clause (Article I, \u00a78, Cl. 3).',
+        points: [
+          'FIRST major LIMIT on the Commerce Clause since the New Deal era (1937). Reasserted federalism limits on Congress\u2019s power.',
+          'Distinguished ECONOMIC activity (which Congress can regulate) from NON-ECONOMIC activity (which requires a closer connection to interstate commerce).',
+          'Possession of a gun near a school is non-economic and only remotely connected to interstate commerce \u2014 outside the Commerce Clause.'
+        ],
+        confusion: 'Often confused with McCulloch \u2014 they\u2019re OPPOSITES. McCulloch EXPANDED federal power; Lopez LIMITED it. Memory hook: "McCulloch made federal power BIGGER; Lopez made it STOP."'
+      },
+      // 1st Amendment - Religion
+      {
+        id: 'engel',
+        name: 'Engel v. Vitale',
+        year: 1962,
+        category: 'religion',
+        clue: 'The Supreme Court ruled that state-sponsored prayer in public schools \u2014 even non-denominational and voluntary \u2014 violates the First Amendment.',
+        basis: '1st Amendment Establishment Clause.',
+        points: [
+          'State-sponsored prayer in public schools violates the ESTABLISHMENT CLAUSE, even if non-denominational and voluntary.',
+          'The Establishment Clause prohibits the government from sponsoring, endorsing, or organizing religious activity.',
+          '6\u20131 decision; Justice Hugo Black wrote the opinion. Sparked significant public backlash.'
+        ],
+        confusion: 'Engel did NOT ban all prayer in school. Students can still pray VOLUNTARILY and on their own. What\u2019s banned is STATE-SPONSORED prayer \u2014 prayers organized, written, or required by school officials.'
+      },
+      {
+        id: 'yoder',
+        name: 'Wisconsin v. Yoder',
+        year: 1972,
+        category: 'religion',
+        clue: 'The Supreme Court ruled that Amish parents could keep their children home from school after 8th grade, citing Free Exercise of religion.',
+        basis: '1st Amendment Free Exercise Clause.',
+        points: [
+          'Amish parents had FREE EXERCISE rights to remove children from compulsory schooling after 8th grade. Religious liberty outweighed the state\u2019s interest in education.',
+          'Established that government can grant RELIGIOUS EXEMPTIONS from generally applicable laws when belief is sincere, the practice is essential, and exemption doesn\u2019t harm public welfare.',
+          'Unanimous decision. Chief Justice Warren Burger wrote the opinion.'
+        ],
+        confusion: 'Yoder doesn\u2019t mean anyone can claim a religious exemption from any law. It requires SINCERE belief, EXTENSIVE TRADITION, and NO HARM to others. Employment Division v. Smith (1990) later limited religious exemptions further.'
+      },
+      // 1st Amendment - Speech & Press
+      {
+        id: 'schenck',
+        name: 'Schenck v. United States',
+        year: 1919,
+        category: 'speech',
+        clue: 'The Supreme Court upheld a conviction for distributing anti-draft leaflets during WWI, establishing that speech presenting a "clear and present danger" could be restricted.',
+        basis: '1st Amendment (free speech).',
+        points: [
+          'Established the "CLEAR AND PRESENT DANGER" test \u2014 free speech can be limited when it creates immediate danger, especially in wartime.',
+          'Justice Holmes\u2019s famous analogy: "shouting fire in a crowded theatre" is not protected speech.',
+          'The First Amendment is NOT ABSOLUTE. There are real limits, especially around speech that incites unlawful action.'
+        ],
+        confusion: 'The "clear and present danger" test was REPLACED in Brandenburg v. Ohio (1969) by the "imminent lawless action" test, which is more protective of speech. Schenck is still required, but its specific test is no longer the standard.'
+      },
+      {
+        id: 'tinker',
+        name: 'Tinker v. Des Moines',
+        year: 1969,
+        category: 'speech',
+        clue: 'The Supreme Court ruled that students wearing black armbands to protest a war were engaged in protected symbolic speech \u2014 students don\u2019t "shed their constitutional rights at the schoolhouse gate."',
+        basis: '1st Amendment (free speech, including symbolic speech).',
+        points: [
+          'Students do NOT "shed their constitutional rights to freedom of speech or expression at the schoolhouse gate."',
+          'SYMBOLIC SPEECH (black armbands protesting Vietnam) is protected.',
+          'Established the SUBSTANTIAL DISRUPTION test \u2014 schools can only restrict student speech that causes substantial disruption to the educational environment.'
+        ],
+        confusion: 'Tinker is the FLOOR of student speech rights, not the ceiling. Schools can still restrict lewd speech (Bethel), school-sponsored speech (Hazelwood), and pro-drug speech (Morse). Off-campus social media speech (Mahanoy v. B.L., 2021) gets even more protection.'
+      },
+      {
+        id: 'nyt',
+        name: 'New York Times Co. v. United States',
+        year: 1971,
+        category: 'speech',
+        clue: 'The Supreme Court rejected the federal government\u2019s attempt to block newspapers from publishing classified documents about the Vietnam War, establishing a heavy presumption against prior restraint.',
+        basis: '1st Amendment (freedom of the press).',
+        points: [
+          'Established a HEAVY PRESUMPTION against PRIOR RESTRAINT \u2014 the government cannot pre-emptively block publication.',
+          'The Pentagon Papers case. NYT and Washington Post published classified Vietnam War documents leaked by Daniel Ellsberg.',
+          'Government must show "direct, immediate, and irreparable damage" to justify prior restraint \u2014 a very high bar.'
+        ],
+        confusion: 'NYT v. US only ruled against PRIOR RESTRAINT. It did NOT say leakers and journalists are immune from after-publication consequences. Ellsberg himself was prosecuted (charges dropped on other grounds).'
+      },
+      {
+        id: 'citizens',
+        name: 'Citizens United v. FEC',
+        year: 2010,
+        category: 'speech',
+        clue: 'The Supreme Court ruled that corporations and unions have a First Amendment right to make unlimited independent political expenditures.',
+        basis: '1st Amendment (free speech, including political speech).',
+        points: [
+          'Corporations and unions have a 1ST AMENDMENT right to spend UNLIMITED money on INDEPENDENT political expenditures.',
+          '"Independent" means NOT COORDINATED with a candidate\u2019s campaign \u2014 ads, mailers, communications.',
+          'Made SUPER PACs possible (combined with SpeechNow v. FEC). 5\u20134 decision; Justice Kennedy wrote the majority opinion.'
+        ],
+        confusion: 'Citizens United did NOT allow direct corporate donations to candidates \u2014 those remain illegal. It only allows independent expenditures. Also: Super PACs CANNOT donate directly to candidates; regular PACs CAN (with limits). Don\u2019t mix these up.'
+      },
+      // Civil Rights
+      {
+        id: 'brown',
+        name: 'Brown v. Board of Education',
+        year: 1954,
+        category: 'civil-rights',
+        clue: 'The Supreme Court overturned "separate but equal" and ruled that racial segregation in public schools violates the Equal Protection Clause of the 14th Amendment.',
+        basis: '14th Amendment Equal Protection Clause.',
+        points: [
+          'Overturned PLESSY v. FERGUSON (1896) and the "separate but equal" doctrine.',
+          'Held that separate educational facilities are "INHERENTLY UNEQUAL" \u2014 segregation itself causes psychological harm and stigma.',
+          'UNANIMOUS 9\u20130 decision. Chief Justice Earl Warren personally lobbied other justices to ensure unanimity given the political stakes.'
+        ],
+        confusion: 'Brown ruled segregation unconstitutional but didn\u2019t end it overnight. Brown II (1955) ordered desegregation "with all deliberate speed" \u2014 Southern states delayed for years (Massive Resistance). Real integration required the Civil Rights Act of 1964 and federal enforcement.'
+      },
+      // Rights & Incorporation
+      {
+        id: 'gideon',
+        name: 'Gideon v. Wainwright',
+        year: 1963,
+        category: 'rights',
+        clue: 'The Supreme Court ruled that states must provide attorneys for indigent defendants in felony cases, incorporating the right to counsel against the states.',
+        basis: '6th Amendment right to counsel, INCORPORATED via 14th Amendment Due Process Clause.',
+        points: [
+          'States must provide attorneys for poor defendants in serious criminal cases. The 6th Amendment\u2019s right to counsel applies to state criminal trials.',
+          'Textbook example of SELECTIVE INCORPORATION \u2014 applying Bill of Rights protections to states through the 14th Amendment Due Process Clause.',
+          'Clarence Earl Gideon was retried with an attorney after the SC ruling \u2014 and acquitted. Unanimous decision.'
+        ],
+        confusion: 'The Bill of Rights originally applied only to the FEDERAL government (Barron v. Baltimore, 1833). Through the 14th Amendment (1868) and a series of cases, most rights have been "incorporated" to apply to states. Not ALL rights are incorporated, though.'
+      },
+      {
+        id: 'mcdonald',
+        name: 'McDonald v. Chicago',
+        year: 2010,
+        category: 'rights',
+        clue: 'The Supreme Court ruled that the Second Amendment\u2019s right to bear arms applies to state and local governments through the 14th Amendment Due Process Clause.',
+        basis: '2nd Amendment, INCORPORATED via 14th Amendment Due Process Clause.',
+        points: [
+          'The 2nd Amendment applies to STATE and LOCAL governments \u2014 not just the federal government \u2014 through INCORPORATION.',
+          'Extended D.C. v. Heller (2008), which had established the individual right at the federal level, to states.',
+          '5\u20134 decision; Justice Alito wrote the majority opinion. Demonstrates SELECTIVE INCORPORATION via the 14th Amendment Due Process Clause.'
+        ],
+        confusion: 'McDonald did NOT strike down all gun regulations \u2014 reasonable regulations remain constitutional. NYSRPA v. Bruen (2022) further refined the test using "historical tradition." Don\u2019t confuse McDonald (incorporation to states) with Heller (individual right at the federal level).'
+      },
+      {
+        id: 'roe',
+        name: 'Roe v. Wade',
+        year: 1973,
+        category: 'rights',
+        clue: 'The Supreme Court recognized a constitutional right to privacy that included the abortion decision, establishing the trimester framework. (Later overturned by Dobbs in 2022.)',
+        basis: '14th Amendment Due Process Clause (substantive due process / right to privacy).',
+        points: [
+          'Recognized a constitutional RIGHT TO PRIVACY broad enough to include the abortion decision.',
+          'Established the TRIMESTER FRAMEWORK \u2014 woman\u2019s decision in 1st trimester, state regulation in 2nd, near-total state authority in 3rd.',
+          'OVERTURNED in 2022 by Dobbs v. Jackson Women\u2019s Health, which held there is no constitutional right to abortion and returned the issue to the states.'
+        ],
+        confusion: 'Despite Dobbs (2022), Roe is STILL on the AP required cases list. Know it as the substantive-due-process / right-to-privacy case, and know that Dobbs returned the issue to the states. Both pieces of context matter on the exam.'
+      },
+      // Voting & Districting
+      {
+        id: 'baker',
+        name: 'Baker v. Carr',
+        year: 1961,
+        category: 'districting',
+        clue: 'The Supreme Court ruled that federal courts can hear cases about how state legislative districts are drawn \u2014 it is not a "political question" \u2014 paving the way for the "one person, one vote" doctrine.',
+        basis: '14th Amendment Equal Protection Clause.',
+        points: [
+          'Federal courts CAN hear cases about state legislative districting \u2014 districting is JUSTICIABLE, not a "political question."',
+          'Paved the way for the ONE PERSON, ONE VOTE doctrine, fully articulated in Reynolds v. Sims (1964).',
+          'Tennessee hadn\u2019t redrawn districts since 1901 despite massive population shifts. The case opened federal courts to redistricting challenges nationwide.'
+        ],
+        confusion: 'Baker = courts CAN hear redistricting cases (justiciability). Shaw v. Reno = racial gerrymandering subject to strict scrutiny. Both involve districting but answer DIFFERENT questions. Memory hook: "Baker brought it to court; Shaw scrutinized race."'
+      },
+      {
+        id: 'shaw',
+        name: 'Shaw v. Reno',
+        year: 1993,
+        category: 'districting',
+        clue: 'The Supreme Court ruled that congressional districts drawn predominantly on the basis of race must pass strict scrutiny under the 14th Amendment Equal Protection Clause.',
+        basis: '14th Amendment Equal Protection Clause.',
+        points: [
+          'Districts drawn predominantly on RACE must pass STRICT SCRUTINY \u2014 narrowly tailored to a compelling government interest.',
+          'North Carolina\u2019s bizarrely-shaped 12th district stretched 160 miles along Interstate 85 \u2014 even in the name of complying with the VRA, this was unconstitutional racial gerrymandering.',
+          '5\u20134 decision; Justice O\u2019Connor wrote the majority opinion. Distinguished racial gerrymandering (justiciable, strict scrutiny) from political gerrymandering (Rucho v. Common Cause held this is a political question).'
+        ],
+        confusion: 'Shaw didn\u2019t make all majority-minority districts unconstitutional \u2014 just race-based districting that isn\u2019t narrowly tailored. Strict scrutiny (highest standard) applies to race; rational basis (lowest) applies to most laws. Know which standard goes with which kind of classification.'
+      }
+    ];
+
+    const CATEGORIES = [
+      { id: 'all', name: 'All Cases' },
+      { id: 'foundations', name: 'Foundations' },
+      { id: 'religion', name: 'Religion' },
+      { id: 'speech', name: 'Speech & Press' },
+      { id: 'civil-rights', name: 'Civil Rights' },
+      { id: 'rights', name: 'Rights & Incorp.' },
+      { id: 'districting', name: 'Districting' }
+    ];
+
+    // ─── ICONS ──────────────────────────────────────────────────────────
+    const sva = (b) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${b}</svg>`;
+    const ICONS = {
+      arrowLeft: sva('<path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/>'),
+      arrowRight: sva('<path d="M5 12h14"/><path d="M12 5l7 7-7 7"/>'),
+      check: sva('<path d="M20 6L9 17l-5-5"/>'),
+      shuffle: sva('<polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/>'),
+      rotate: sva('<polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>'),
+      eye: sva('<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>'),
+      target: sva('<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>'),
+      warn: sva('<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>'),
+      gavel: sva('<path d="m14 13-7.5 7.5c-.83.83-2.17.83-3 0 0 0 0 0 0 0a2.12 2.12 0 0 1 0-3L11 10"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/>'),
+      search: sva('<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>'),
+      book: sva('<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>'),
+      trophy: sva('<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>')
+    };
+
+    // ─── STATE ──────────────────────────────────────────────────────────
+    const STORAGE_KEY = 'vivian-apgov-cases-mastery-v1';
+    const state = {
+      mode: 'study', // 'study' or 'identify'
+      category: 'all',
+      order: CASES.map((_, i) => i),
+      index: 0,
+      revealed: false,
+      mastery: {},  // case.id -> 'mastered' | 'review'
+      done: false
+    };
+
+    // Load persistent mastery
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) state.mastery = JSON.parse(saved);
+    } catch (e) {}
+
+    function saveMastery() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.mastery)); }
+      catch (e) {}
+    }
+
+    function escapeHTML(s) {
+      return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function applyCategoryFilter() {
+      if (state.category === 'all') {
+        state.order = CASES.map((_, i) => i);
+      } else {
+        state.order = CASES.map((c, i) => c.category === state.category ? i : -1).filter(i => i >= 0);
+      }
+      state.index = 0;
+      state.revealed = false;
+      state.done = false;
+    }
+
+    // ─── ACTIONS ────────────────────────────────────────────────────────
+    function setMode(mode) {
+      state.mode = mode;
+      state.revealed = false;
+      render();
+    }
+
+    function setCategory(catId) {
+      state.category = catId;
+      applyCategoryFilter();
+      render();
+    }
+
+    function reveal() {
+      state.revealed = true;
+      render();
+    }
+
+    function next() {
+      if (state.index < state.order.length - 1) {
+        state.index++;
+        state.revealed = false;
+      } else {
+        state.done = true;
+      }
+      render();
+    }
+
+    function prev() {
+      if (state.index > 0) {
+        state.index--;
+        state.revealed = false;
+        render();
+      }
+    }
+
+    function markMastered() {
+      const card = CASES[state.order[state.index]];
+      state.mastery[card.id] = 'mastered';
+      saveMastery();
+      next();
+    }
+
+    function markReview() {
+      const card = CASES[state.order[state.index]];
+      state.mastery[card.id] = 'review';
+      saveMastery();
+      next();
+    }
+
+    function shuffleDeck() {
+      state.order = shuffleArray(state.order);
+      state.index = 0;
+      state.revealed = false;
+      state.done = false;
+      render();
+    }
+
+    function restart() {
+      applyCategoryFilter();
+      render();
+    }
+
+    function clearMastery() {
+      if (!confirm('Reset all "mastered" and "review" marks across every case? This cannot be undone.')) return;
+      state.mastery = {};
+      saveMastery();
+      render();
+    }
+
+    // ─── RENDER ─────────────────────────────────────────────────────────
+    function getStats() {
+      let mastered = 0, review = 0;
+      CASES.forEach(c => {
+        const s = state.mastery[c.id];
+        if (s === 'mastered') mastered++;
+        else if (s === 'review') review++;
+      });
+      return { total: CASES.length, mastered, review };
+    }
+
+    function renderHeader() {
+      const stats = getStats();
+      return `
+        <header class="header">
+          <div class="brand">
+            <div class="brand-mark">V</div>
+            <div class="brand-text">
+              <div class="brand-eyebrow">AP U.S. Government</div>
+              <div class="brand-title">SCOTUS Cases</div>
+            </div>
+          </div>
+          <div class="stats-pill">${stats.mastered} / ${stats.total} mastered</div>
+        </header>`;
+    }
+
+    function renderModeToggle() {
+      return `
+        <div class="mode-row">
+          <button class="mode-btn ${state.mode === 'study' ? 'active' : ''}" data-action="set-mode" data-mode="study">
+            ${ICONS.book}<span>Study</span>
+          </button>
+          <button class="mode-btn ${state.mode === 'identify' ? 'active' : ''}" data-action="set-mode" data-mode="identify">
+            ${ICONS.search}<span>Identify</span>
+          </button>
+        </div>`;
+    }
+
+    function renderCategoryNav() {
+      const chips = CATEGORIES.map(cat => {
+        const count = cat.id === 'all'
+          ? CASES.length
+          : CASES.filter(c => c.category === cat.id).length;
+        const isActive = state.category === cat.id;
+        return `
+          <button class="cat-chip ${isActive ? 'active' : ''}" data-action="set-cat" data-cat="${cat.id}">
+            <span>${escapeHTML(cat.name)}</span>
+            <span class="cat-count">${count}</span>
+          </button>`;
+      }).join('');
+      return `<div class="cat-nav"><div class="cat-row">${chips}</div></div>`;
+    }
+
+    function renderProgress() {
+      const dots = state.order.map((caseIdx, i) => {
+        const c = CASES[caseIdx];
+        const status = state.mastery[c.id];
+        const cls = ['progress-dot'];
+        if (i === state.index && !state.done) cls.push('current');
+        if (status === 'mastered') cls.push('mastered');
+        else if (status === 'review') cls.push('review');
+        return `<div class="${cls.join(' ')}"></div>`;
+      }).join('');
+      return `
+        <div class="progress-row">
+          <div class="progress">${dots}</div>
+          <div class="counter">${state.done ? 'DONE' : String(state.index + 1).padStart(2, '0') + ' / ' + String(state.order.length).padStart(2, '0')}</div>
+        </div>`;
+    }
+
+    function getCategoryName(catId) {
+      const cat = CATEGORIES.find(c => c.id === catId);
+      return cat ? cat.name : catId;
+    }
+
+    function renderCardFront() {
+      const card = CASES[state.order[state.index]];
+      const status = state.mastery[card.id];
+      const statusBadge = status ? `<span class="card-status ${status}">\u25c6 ${status}</span>` : '<span></span>';
+      const catName = getCategoryName(card.category);
+
+      let frontContent;
+      if (state.mode === 'study') {
+        frontContent = `
+          <div class="case-front">
+            <div class="case-name">${escapeHTML(card.name)}</div>
+            <div class="case-year">${card.year}</div>
+          </div>
+          <div class="recall-hint">
+            What was the holding? What clause? What\u2019s the common confusion? Try to recall before revealing.
+          </div>
+          <button class="reveal-btn" data-action="reveal">
+            ${ICONS.eye}<span>Reveal Key Info</span>
+          </button>`;
+      } else {
+        frontContent = `
+          <div class="clue-front">
+            <div class="clue-label">${ICONS.gavel}<span>Identify the case</span></div>
+            <p class="clue-text">${escapeHTML(card.clue)}</p>
+          </div>
+          <div class="recall-hint">
+            Which required SCOTUS case is this? Think of the name AND the constitutional clause.
+          </div>
+          <button class="reveal-btn" data-action="reveal">
+            ${ICONS.eye}<span>Reveal Case &amp; Details</span>
+          </button>`;
+      }
+
+      return `
+        <article class="card">
+          <div class="card-status-row">
+            <span class="card-cat">${escapeHTML(catName)}</span>
+            ${statusBadge}
+          </div>
+          ${frontContent}
+        </article>`;
+    }
+
+    function renderCardBack() {
+      const card = CASES[state.order[state.index]];
+      const status = state.mastery[card.id];
+      const statusBadge = status ? `<span class="card-status ${status}">\u25c6 ${status}</span>` : '<span></span>';
+      const catName = getCategoryName(card.category);
+
+      const points = card.points.map((p, i) =>
+        `<div class="point">
+          <span class="point-num">${i + 1}</span>
+          <span>${escapeHTML(p)}</span>
+        </div>`
+      ).join('');
+
+      // In Identify mode, show the case name prominently when revealed
+      const caseNameHeader = state.mode === 'identify' ? `
+        <div class="case-reveal-header">
+          <div class="case-reveal-name">${escapeHTML(card.name)}</div>
+          <div class="case-reveal-year">${card.year}</div>
+        </div>` : '';
+
+      // In Study mode, show the case name above too (smaller, since it was the front)
+      const studyHeader = state.mode === 'study' ? `
+        <div class="case-reveal-header">
+          <div class="case-reveal-name">${escapeHTML(card.name)}</div>
+          <div class="case-reveal-year">${card.year}</div>
+        </div>` : '';
+
+      return `
+        <article class="card">
+          <div class="card-status-row">
+            <span class="card-cat">${escapeHTML(catName)}</span>
+            ${statusBadge}
+          </div>
+          <div class="revealed">
+            ${state.mode === 'identify' ? caseNameHeader : studyHeader}
+            <div class="basis">
+              <div class="basis-label">Constitutional Basis</div>
+              <div class="basis-text">${escapeHTML(card.basis)}</div>
+            </div>
+            <div class="points-section">
+              <div class="section-label accent">${ICONS.target}<span>Key Points</span></div>
+              <div class="points">${points}</div>
+            </div>
+            <div class="confusion">
+              <div class="confusion-label">${ICONS.warn}<span>Where students get tripped up</span></div>
+              <div class="confusion-text">${escapeHTML(card.confusion)}</div>
+            </div>
+          </div>
+        </article>`;
+    }
+
+    function renderActions() {
+      const atFirst = state.index === 0;
+      const middle = state.revealed ? `
+        <button class="grade-btn secondary" data-action="review">${ICONS.rotate}<span>Review</span></button>
+        <button class="grade-btn primary" data-action="mastered">${ICONS.check}<span>Got It</span></button>
+      ` : `
+        <div style="flex:1; text-align:center; padding:12px; font-family:var(--serif); font-style:italic; color:var(--muted); font-size:14px; display:flex; align-items:center; justify-content:center;">
+          Reveal first, then self-grade
+        </div>
+      `;
+      return `
+        <div class="grade-row">
+          <button class="nav-btn" data-action="prev" ${atFirst ? 'disabled' : ''} aria-label="Previous">${ICONS.arrowLeft}</button>
+          ${middle}
+          <button class="nav-btn" data-action="next" ${!state.revealed ? 'disabled' : ''} aria-label="Next">${ICONS.arrowRight}</button>
+        </div>`;
+    }
+
+    function renderComplete() {
+      const stats = getStats();
+      const inDeck = state.order.length;
+      let masteredInDeck = 0, reviewInDeck = 0;
+      state.order.forEach(idx => {
+        const c = CASES[idx];
+        const s = state.mastery[c.id];
+        if (s === 'mastered') masteredInDeck++;
+        else if (s === 'review') reviewInDeck++;
+      });
+
+      const catName = state.category === 'all' ? 'all 15 cases' : `the ${getCategoryName(state.category)} cases`;
+      const msg = masteredInDeck === inDeck
+        ? 'Every card mastered. Move on to a different category, or shuffle and run it back to lock it in.'
+        : reviewInDeck > 0
+        ? `${reviewInDeck} card${reviewInDeck === 1 ? '' : 's'} marked for review. Run through them again \u2014 the second pass tends to stick.`
+        : 'Solid run. Try Identify mode next to drill the same material in the other direction.';
+
+      return `
+        <div class="complete">
+          <div class="complete-icon">${ICONS.trophy}</div>
+          <h2 class="complete-title">Deck complete</h2>
+          <p class="complete-sub">You worked through ${catName}.</p>
+          <div class="complete-stats">
+            <div>
+              <div class="complete-stat-val" style="color:var(--success)">${masteredInDeck}</div>
+              <div class="complete-stat-lbl">Mastered</div>
+            </div>
+            <div>
+              <div class="complete-stat-val" style="color:var(--warn)">${reviewInDeck}</div>
+              <div class="complete-stat-lbl">Review</div>
+            </div>
+            <div>
+              <div class="complete-stat-val">${inDeck}</div>
+              <div class="complete-stat-lbl">In deck</div>
+            </div>
+          </div>
+          <p style="font-family:var(--serif); color:var(--ink-soft); font-size:15px; line-height:1.55; margin-bottom:24px; max-width:440px; margin-left:auto; margin-right:auto;">
+            ${msg}
+          </p>
+          <div class="complete-actions">
+            <button class="complete-btn secondary" data-action="restart">${ICONS.rotate}<span>Restart Deck</span></button>
+            <button class="complete-btn primary" data-action="shuffle">${ICONS.shuffle}<span>Shuffle &amp; Restart</span></button>
+          </div>
+        </div>`;
+    }
+
+    function renderFooter() {
+      const stats = getStats();
+      const totalMarked = stats.mastered + stats.review;
+      return `
+        <div class="footer">
+          <div class="footer-actions">
+            <button class="footer-btn" data-action="shuffle">${ICONS.shuffle}<span>Shuffle</span></button>
+            <button class="footer-btn" data-action="restart">${ICONS.rotate}<span>Restart</span></button>
+          </div>
+          <div class="footer-stats">
+            <span>${stats.mastered} mastered</span>
+            <span class="sep">\u00b7</span>
+            <span>${stats.review} review</span>
+            ${totalMarked > 0 ? `<span class="reset" data-action="clear-mastery">[reset]</span>` : ''}
+          </div>
+        </div>
+        <div class="kbd-hint">KEYBOARD: SPACE = REVEAL  \u00b7  \u2190 \u2192 = NAVIGATE  \u00b7  1 = REVIEW, 2 = GOT IT  \u00b7  M = MODE</div>`;
+    }
+
+    function render() {
+      const app = document.getElementById('app');
+      let body;
+      if (state.done) {
+        body = renderComplete();
+      } else if (state.order.length === 0) {
+        body = `<div class="card" style="text-align:center; padding:40px; font-family:var(--serif); font-style:italic; color:var(--muted);">No cases in this category.</div>`;
+      } else {
+        body = (state.revealed ? renderCardBack() : renderCardFront()) + renderActions();
+      }
+      app.innerHTML =
+        renderHeader() +
+        renderModeToggle() +
+        renderCategoryNav() +
+        renderProgress() +
+        body +
+        renderFooter();
+      attachListeners();
+      // Scroll active category chip into view
+      const activeChip = document.querySelector('.cat-chip.active');
+      if (activeChip) activeChip.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+
+    function attachListeners() {
+      document.querySelectorAll('[data-action]').forEach(el => {
+        el.addEventListener('click', handleClick);
+      });
+    }
+
+    function handleClick(e) {
+      const el = e.currentTarget;
+      const action = el.dataset.action;
+      switch (action) {
+        case 'reveal': reveal(); break;
+        case 'next': next(); break;
+        case 'prev': prev(); break;
+        case 'mastered': markMastered(); break;
+        case 'review': markReview(); break;
+        case 'shuffle': shuffleDeck(); break;
+        case 'restart': restart(); break;
+        case 'set-mode': setMode(el.dataset.mode); break;
+        case 'set-cat': setCategory(el.dataset.cat); break;
+        case 'clear-mastery': clearMastery(); break;
+      }
+    }
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (state.done) {
+        if (e.key === 'ArrowRight' || e.key === 'Enter') shuffleDeck();
+        else if (e.key === 'ArrowLeft') restart();
+        return;
+      }
+      if (state.order.length === 0) return;
+      if (e.code === 'Space' && !state.revealed) {
+        e.preventDefault();
+        reveal();
+      } else if (e.key === 'ArrowRight' && state.revealed) {
+        next();
+      } else if (e.key === 'ArrowLeft') {
+        prev();
+      } else if (state.revealed && e.key === '1') {
+        markReview();
+      } else if (state.revealed && e.key === '2') {
+        markMastered();
+      } else if (e.key.toLowerCase() === 'm') {
+        setMode(state.mode === 'study' ? 'identify' : 'study');
+      }
+    });
+
+    // Initial render
+    render();
+  })();
+  </script>
+</body>
+</html>
